@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تمكين | شراكة المدرسة والمنزل</title>
+    
+    <!-- خط تجوال -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0f172a;       /* خلفية داكنة */
+            --card-bg: #1e293b;        /* خلفية البطاقات */
+            --text-main: #f8fafc;      /* نص أساسي */
+            --text-secondary: #94a3b8; /* نص ثانوي */
+            --accent-color: #38bdf8;   /* لون أساسي (أزرق) */
+            --whatsapp-color: #25D366; /* لون واتساب */
+            --border-color: #334155;   /* حدود */
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- الهيدر --- */
+        header {
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            cursor: pointer; /* للإشارة إلى إمكانية الضغط */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+        
+        .logo:hover { color: #fff; }
+        .logo span { color: var(--text-main); }
+
+        nav ul { display: flex; gap: 2rem; }
+        nav a { color: var(--text-secondary); font-weight: 500; transition: var(--transition); }
+        nav a:hover { color: var(--accent-color); }
+
+        .btn-summary {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        .btn-summary:hover { background: var(--accent-color); color: #000; }
+
+        /* --- هيرو (الواجهة الرئيسية) --- */
+        .hero {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 70%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .parent-cta-box {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid var(--accent-color);
+            padding: 2rem;
+            border-radius: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            display: inline-block;
+        }
+
+        .parent-cta-box h3 { color: var(--accent-color); margin-bottom: 10px; }
+        .parent-cta-box p { margin-bottom: 1.5rem; font-size: 0.95rem; }
+
+        .btn-whatsapp-lg {
+            background-color: var(--whatsapp-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-whatsapp-lg:hover {
+            transform: translateY(-3px);
+            background-color: #1ebc57;
+        }
+
+        /* --- الشبكة --- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            padding-bottom: 4rem;
+            margin-top: 3rem;
+        }
+
+        /* --- البطاقة --- */
+        .tamkeen-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tamkeen-card:hover { transform: translateY(-5px); border-color: var(--accent-color); }
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(90deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+        }
+
+        .card-title h3 { font-size: 1.4rem; margin-bottom: 0.25rem; color: #fff; }
+        .card-title p { font-size: 0.9rem; color: var(--text-secondary); }
+        .card-icon { font-size: 2rem; color: var(--accent-color); }
+
+        /* --- النوافذ (Tabs) --- */
+        .card-windows {
+            display: flex;
+            background-color: rgba(0,0,0,0.2);
+            padding: 0.5rem 0.5rem 0;
+            gap: 0.5rem;
+            overflow-x: auto;
+        }
+
+        .window-tab {
+            flex: 1;
+            text-align: center;
+            padding: 0.75rem 0.25rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: var(--transition);
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+        }
+
+        .window-tab i { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+        .window-tab:hover { color: var(--text-main); background-color: rgba(255,255,255,0.05); }
+        .window-tab.active { color: var(--accent-color); border-bottom-color: var(--accent-color); background-color: rgba(56, 189, 248, 0.1); }
+
+        /* --- محتوى النوافذ --- */
+        .card-content-area {
+            padding: 1.5rem;
+            min-height: 280px;
+        }
+
+        .tab-pane { display: none; animation: fadeIn 0.4s ease; }
+        .tab-pane.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .content-item { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .content-item:last-child { border-bottom: none; }
+
+        .content-title { font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem; display: flex; justify-content: space-between; }
+        .content-date { font-size: 0.75rem; color: var(--accent-color); background: rgba(56, 189, 248, 0.15); padding: 2px 6px; border-radius: 4px; }
+        .content-desc { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 8px; }
+
+        /* أزرار داخل المحتوى */
+        .btn-link { display: inline-flex; align-items: center; gap: 5px; color: var(--accent-color); font-size: 0.9rem; font-weight: 600; }
+        .btn-link:hover { text-decoration: underline; }
+
+        /* زر واتساب صغير */
+        .btn-wa-small {
+            background-color: var(--whatsapp-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+        }
+        .btn-wa-small:hover { background-color: #1ebc57; color: white; text-decoration: none; }
+
+        /* --- النافذة المنبثقة (Modal) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: none; /* مخفي افتراضياً */
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            width: 90%;
+            max-width: 700px;
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .modal-overlay.show .modal-content { transform: scale(1); }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close-modal:hover { color: #fff; }
+
+        .modal-body h2 { color: var(--accent-color); margin-bottom: 1.5rem; text-align: center; }
+        
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .pillar-item {
+            background: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: 0.3s;
+        }
+
+        .pillar-item:hover { border-color: var(--accent-color); background: rgba(56, 189, 248, 0.05); }
+        .pillar-item i { font-size: 2rem; color: var(--accent-color); margin-bottom: 10px; }
+        .pillar-item h4 { margin-bottom: 5px; color: #fff; }
+        .pillar-item p { font-size: 0.85rem; color: var(--text-secondary); }
+
+        .modal-footer { text-align: center; border-top: 1px solid var(--border-color); padding-top: 1rem; color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* زر واتساب العائم */
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: var(--whatsapp-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 999;
+            transition: transform 0.3s;
+        }
+        .floating-wa:hover { transform: scale(1.1); }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-wrapper { flex-direction: column; gap: 1rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .floating-wa { width: 50px; height: 50px; bottom: 20px; left: 20px; font-size: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- رأس الصفحة -->
+    <header onclick="openModal()">
+        <div class="container nav-wrapper">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                منصة <span>تمكين</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">الرئيسية</a></li>
+                    <li><a href="#">الفعاليات</a></li>
+                    <li><a href="#">تواصل معنا</a></li>
+                </ul>
+            </nav>
+            <button class="btn-summary">عن المنصة</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- واجهة ترحيبية تركز على أولياء الأمور -->
+        <section class="hero">
+            <div class="container">
+                <h1>معاً نصنع الفرق في تعليم أبنائنا</h1>
+                <p>منصة "تمكين" جسر التواصل الفعال بين المعلم وولي الأمر لتعزيز اللغة العربية وضمان التطور المهني المستمر.</p>
+                
+                <div class="parent-cta-box">
+                    <h3><i class="fa-solid fa-house-user"></i> بوابتك للتواصل المباشر</h3>
+                    <p>شارك واجبات أبنائك، ناقش تحصيلهم الدراسي، وابدأ حواراً بناءً مع المعلمين عبر واتساب مباشرة.</p>
+                    <a href="https://iwtsp.com/966777329430" target="_blank" class="btn-whatsapp-lg">
+                        <i class="fa-brands fa-whatsapp"></i> إرسال واجبات ومناقشات
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- شبكة البطاقات -->
+        <section class="container cards-grid">
+
+            <!-- البطاقة 1: بوابة ولي الأمر (المميزة) -->
+            <article class="tamkeen-card" style="border-color: rgba(37, 211, 102, 0.3);">
+                <div class="card-header" style="background: linear-gradient(90deg, rgba(37, 211, 102, 0.1) 0%, transparent 100%);">
+                    <div class="card-title">
+                        <h3>بوابة ولي الأمر</h3>
+                        <p>دورك المحوري في دعم العملية التعليمية</p>
+                    </div>
+                    <div class="card-icon" style="color: var(--whatsapp-color);">
+                        <i class="fa-solid fa-user-group"></i>
+                    </div>
+                </div>
+                
+                <div class="card-windows" id="tabs-parent">
+                    <button class="window-tab active" onclick="openTab(event, 'p-ws', 'tabs-parent')">
+                        <i class="fa-solid fa-presentation-screen"></i> الورشات
+                    </button>
+                    <button class="window-tab" onclick="openTab(event, 'p-cr', 'tabs-parent')">
+                        <i class="fa-solid fa-book-open"></i> الدورات
+                    </button>
+                    <button class="window-tab" onclick="openTab(event, 'p-mt', 'tabs-parent')">
+                        <i class="fa-brands fa-whatsapp"></i> الواجبات
+                    </button>
+                    <button class="window-tab" onclick="openTab(event, 'p-sg', 'tabs-parent')">
+                        <i class="fa-solid fa-lightbulb"></i> الاقتراحات
+                    </button>
+                    <button class="window-tab" onclick="openTab(event, 'p-tr', 'tabs-parent')">
+                        <i class="fa-solid fa-dumbbell"></i> التدريبات
+                    </button>
+                </div>
+
+                <div class="card-content-area">
+                    <!-- محتوى الورشات -->
+                    <div id="p-ws" class="tab-pane active">
+                        <div class="content-item">
+                            <div class="content-title">أساليب المتابعة المنزلية <span class="content-date">جديد</span></div>
+                            <p class="content-desc">كيف تتابع دروس ابنك بشكل إيجابي دون ضغط؟</p>
+                            <a href="#" class="btn-link">سجل الآن <i class="fa-solid fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- محتوى الدورات -->
+                    <div id="p-cr" class="tab-pane">
+                        <div class="content-item">
+                            <div class="content-title">دورة "لغة بيتي" <span class="content-date">أونلاين</span></div>
+                            <p class="content-desc">دورة لتعليم الآباء كيفية غرس حب اللغة في المنزل.</p>
+                        </div>
+                    </div>
+
+                    <!-- محتوى الواجبات (التركيز على واتساب) -->
+                    <div id="p-mt" class="tab-pane">
+                        <div class="content-item" style="background: rgba(37, 211, 102, 0.05); padding: 10px; border-radius: 8px; border: 1px dashed var(--whatsapp-color);">
+                            <div class="content-title">إرسال حلول الواجبات</div>
+                            <p class="content-desc">التقط صورة لحل واجب ابنك وأرسلها للمعلم للتقييم الفوري.</p>
+                            <a href="https://iwtsp.com/966777329430" target="_blank" class="btn-wa-small">
+                                <i class="fa-brands fa-whatsapp"></i> إرسال عبر واتساب
+                            </a>
+                        </div>
+                        <div class="content-item">
+                            <div class="content-title">مناقشة سلوك الطالب</div>
+                            <p class="content-desc">لطلب مشورة أو مناقشة تحصيل الطالب.</p>
+                            <a href="https://iwtsp.com/966777329430" target="_blank" class="btn-wa-small">
+                                <i class="fa-brands fa-whatsapp"></i> تواصل مع المعلم
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- محتوى الاقتراحات -->
+                    <div id="p-sg" class="tab-pane">
+                        <div class="content-item">
+                            <p class="content-desc">نحن نقدر رأيك في تطوير طرق التواصل.</p>
+                            <button class="btn-wa-small" onclick="alert('سيتم توجيهك للكتابة في واتساب')">
+                                <i class="fa-solid fa-pen"></i> اقتراح فوري
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- محتوى التدريبات -->
+                    <div id="p-tr" class="tab-pane">
+                        <div class="content-item">
+                            <div class="content-title">القراءة المشتركة</div>
+                            <p class="content-desc">تدريب يومي للقراءة مع طفلك لمدة 15 دقيقة.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- البطاقة 2: التطوير المهني للمعلمين -->
+            <article class="tamkeen-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <h3>التطوير المهني</h3>
+                        <p>دعم معلمي اللغة العربية وتأهيلهم</p>
+                    </div>
+                    <div class="card-icon">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                </div>
+                
+                <div class="card-windows" id="tabs-teacher">
+                    <button class="window-tab active" onclick="openTab(event, 't-ws', 'tabs-teacher')">
+                        <i class="fa-solid fa-presentation-screen"></i> الورشات
+                    </button>
+                    <button class="window-tab" onclick="openTab(event, 't-cr', 'tabs-teacher')">
+                        <i class="fa-solid fa-book-open"></i> الدورات
+                    </button>
+                    <button class="window-tab" onclick="openTab(event, 't-mt', 'tabs-teacher')">
+                        <i class="fa-solid fa-users"></i> الاجتماعات
+                    </button>
+                    <button class="window-tab" onclick="openTab(event, 't-sg', 'tabs-teacher')">
+                        <i class="fa-solid fa-lightbulb"></i> الاقتراحات
+                    </button>
+                    <button class="window-tab" onclick="openTab(event, 't-tr', 'tabs-teacher')">
+                        <i class="fa-solid fa-dumbbell"></i> التدريبات
+                    </button>
+                </div>
+
+                <div class="card-content-area">
+                    <div id="t-ws" class="tab-pane active">
+                        <div class="content-item">
+                            <div class="content-title">المنهج المطور <span class="content-date">15 أكتوبر</span></div>
+                            <p class="content-desc">ورشة حول التعامل مع تحديثات المنهج الدراسي.</p>
+                        </div>
+                    </div>
+                    <div id="t-cr" class="tab-pane">
+                        <div class="content-item">
+                            <div class="content-title">القيادة التربوية</div>
+                            <p class="content-desc">مهارات إدارة الصف بذكاء عاطفي.</p>
+                        </div>
+                    </div>
+                    <div id="t-mt" class="tab-pane">
+                        <div class="content-item">
+                            <div class="content-title">اجتماع الأسبوع التعليمي</div>
+                            <p class="content-desc">تحضير لاختبارات منتصف الفصل.</p>
+                        </div>
+                    </div>
+                    <div id="t-sg" class="tab-pane">
+                        <form onsubmit="event.preventDefault(); alert('تم إرسال اقتراحك');">
+                            <input type="text" placeholder="عنوان الاقتراح" style="width:100%; padding:8px; border-radius:4px; border:1px solid #334155; background:#0f172a; color:#fff; margin-bottom:5px;">
+                            <button type="submit" class="btn-wa-small">إرسال</button>
+                        </form>
+                    </div>
+                    <div id="t-tr" class="tab-pane">
+                        <div class="content-item">
+                            <div class="content-title">التدريب التشخيصي</div>
+                            <p class="content-desc">اختبار لتحديد نقاط القوة والضعف لدى المعلم.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- البطاقة 3: الطلاب والمبادرات -->
+            <article class="tamkeen-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <h3>مبادرات الطلاب</h3>
+                        <p>إبداع وتفوق في اللغة العربية</p>
+                    </div>
+                    <div class="card-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                </div>
+                
+                <div class="card-windows" id="tabs-student">
+                    <button class="window-tab active" onclick="openTab(event, 's-ws', 'tabs-student')">
+                        <i class="fa-solid fa-presentation-screen"></i> الورشات
+                    </button>
+                    <button class="window-tab" onclick="openTab(event, 's-cr', 'tabs-student')">
+                        <i class="fa-solid fa-book-open"></i> الدورات
+                    </button>
+                    <button class="window-tab" onclick="openTab(event, 's-mt', 'tabs-student')">
+                        <i class="fa-solid fa-users"></i> الاجتماعات
+                    </button>
+                    <button class="window-tab" onclick="openTab(event, 's-sg', 'tabs-student')">
+                        <i class="fa-solid fa-lightbulb"></i> الاقتراحات
+                    </button>
+                    <button class="window-tab" onclick="openTab(event, 's-tr', 'tabs-student')">
+                        <i class="fa-solid fa-dumbbell"></i> التدريبات
+                    </button>
+                </div>
+
+                <div class="card-content-area">
+                    <div id="s-ws" class="tab-pane active">
+                        <div class="content-item">
+                            <div class="content-title">أنا شاعر <span class="content-date">يومياً</span></div>
+                            <p class="content-desc">ورشة كتابة الشعر للمرحلة الثانوية.</p>
+                        </div>
+                    </div>
+                    <!-- بقية المحتويات يمكن ملؤها بنفس الأسلوب -->
+                    <div id="s-cr" class="tab-pane"><p class="content-desc">دورات القراءة السريعة.</p></div>
+                    <div id="s-mt" class="tab-pane"><p class="content-desc">اجتماع نادي اللغة العربية.</p></div>
+                    <div id="s-sg" class="tab-pane"><p class="content-desc">شاركنا بفكرة لفعالية.</p></div>
+                    <div id="s-tr" class="tab-pane"><p class="content-desc">تمارين بناء المفردات.</p></div>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- النافذة المنبثقة (Modal) - الملخص والأعمدة -->
+    <div class="modal-overlay" id="summaryModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div class="modal-body">
+                <h2>منصة تمكين | نبذة عن الأعمدة</h2>
+                <p style="text-align: center; margin-bottom: 2rem; color: #cbd5e1;">منصة متكاملة تهدف إلى رفع كفاءة التعليم اللغوي من خلال ثلاثة أعمدة رئيسية تضمن استمرارية التطوير.</p>
+                
+                <div class="pillars-grid">
+                    <div class="pillar-item">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <h4>المعلم الممكن</h4>
+                        <p>توفير ورش ودورات مهنية لتطوير استراتيجيات التدريس وتحديث المعارف.</p>
+                    </div>
+                    <div class="pillar-item">
+                        <i class="fa-solid fa-house-user"></i>
+                        <h4>ولي الأمر الشريك</h4>
+                        <p>تفعيل دور الأسرة عبر قنوات تواصل مباشرة (واتساب) ودورات توعوية.</p>
+                    </div>
+                    <div class="pillar-item">
+                        <i class="fa-solid fa-rocket"></i>
+                        <h4>الطالب المبدع</h4>
+                        <p>مبادرات طلابية تعزز حب اللغة وتطور المهارات الكتابية والشفوية.</p>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <p>نحن معكم في كل خطوة نحو التميز.</p>
+                    <a href="https://iwtsp.com/966777329430" target="_blank" style="color: var(--whatsapp-color); font-weight: bold;">للدعم الفني والاستفسارات</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- زر واتساب العائم -->
+    <a href="https://iwtsp.com/966777329430" target="_blank" class="floating-wa" title="تواصل معنا عبر واتساب">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <footer style="text-align: center; padding: 2rem; color: var(--text-secondary); border-top: 1px solid var(--border-color); margin-top: 3rem;">
+        <p>جميع الحقوق محفوظة © 2023 منصة تمكين</p>
+    </footer>
+
+    <script>
+        // دالة التبديل بين التبويبات
+        function openTab(evt, tabName, containerId) {
+            var container = document.getElementById(containerId);
+            var tabContent = container.parentNode.getElementsByClassName("tab-pane");
+            for (var i = 0; i < tabContent.length; i++) {
+                tabContent[i].classList.remove("active");
+            }
+            var tabLinks = container.getElementsByClassName("window-tab");
+            for (var i = 0; i < tabLinks.length; i++) {
+                tabLinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // دوال النافذة المنبثقة (Modal)
+        function openModal() {
+            document.getElementById('summaryModal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('summaryModal').classList.remove('show');
+        }
+
+        // إغلاق النافذة عند الضغط خارجها
+        window.onclick = function(event) {
+            var modal = document.getElementById('summaryModal');
+            if (event.target == modal) {
+                modal.classList.remove('show');
+            }
+        }
+    </script>
+</body>
+</html>
